@@ -19,3 +19,20 @@ class CustomHeadText extends StatelessWidget {
     );
   }
 }
+
+class CustomAppBarHeading extends StatelessWidget {
+  final String text;
+  const CustomAppBarHeading({super.key, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: GoogleFonts.poppins(
+        color: AppColors.white,
+        fontWeight: FontWeight.w600,
+        fontSize: 18,
+      ),
+    );
+  }
+}

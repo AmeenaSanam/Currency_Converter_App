@@ -12,7 +12,11 @@ import 'injector/injector.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  await dotenv.load(fileName: ".env");
+  try {
+    await dotenv.load(fileName: ".env");
+  } on Exception catch (e) {
+    debugPrint('Error loading .env file: $e');
+  }
   configurDependencies();
   runApp(const MyApp());
 }

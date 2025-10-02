@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:currency_rate_calculator/core/constants/app_assets.dart';
 import 'package:currency_rate_calculator/core/constants/app_colors.dart';
@@ -22,11 +24,13 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
   late Animation<double> _fadeAnimation;
+  Timer? _navigationTimer;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPersistentFrameCallback((_) {
+      if (!mounted) return;
       context.read<AuthBloc>().add(CheckAuthStatusEvent());
     });
     _animationController = AnimationController(
@@ -42,13 +46,16 @@ class _SplashScreenState extends State<SplashScreen>
     ).animate(_animationController);
 
     _animationController.forward();
+  }
 
-    // Future.delayed(Duration(seconds: 4), () {
-    //   Navigator.push(
-    //     context,
-    //     MaterialPageRoute(builder: (context) => RegisterScreen()),
-    //   );
-    // });
+  void navigateAfterDelay(Widget screen) {
+    _navigationTimer = Timer(const Duration(seconds: 3), () {
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => screen),
+      );
+    });
   }
 
   @override
@@ -57,19 +64,9 @@ class _SplashScreenState extends State<SplashScreen>
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is AuthAuthenticated) {
-            Future.delayed(Duration(seconds: 3), () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => HomeScreen()),
-              );
-            });
+            navigateAfterDelay(const HomeScreen());
           } else if (state is AuthSignedOut) {
-            Future.delayed(Duration(seconds: 3), () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => LoginScreen()),
-              );
-            });
+            navigateAfterDelay(const LoginScreen());
           }
         },
         child: Center(
@@ -112,6 +109,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
+    _navigationTimer?.cancel();
     _animationController.dispose();
     super.dispose();
   }
