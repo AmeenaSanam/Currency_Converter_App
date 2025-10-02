@@ -49,7 +49,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   void navigateAfterDelay(Widget screen) {
-    _navigationTimer = Timer(const Duration(seconds: 3), () {
+    _navigationTimer = Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
       Navigator.pushReplacement(
         context,

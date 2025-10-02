@@ -88,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen>
 
     if (selected != null) {
       final code = selected['code'];
-      if (code == null) return; 
+      if (code == null) return;
 
       setState(() {
         if (isFrom) {
@@ -165,6 +165,7 @@ class _HomeScreenState extends State<HomeScreen>
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(70),
         child: AppBar(
+          automaticallyImplyLeading: false,
           backgroundColor: AppColors.primaryColor,
           title: CustomAppBarHeading(text: "Currency Converter"),
           actions: [
@@ -401,10 +402,24 @@ class _CurrencyPickerSheetState extends State<_CurrencyPickerSheet> {
               const SizedBox(height: 8),
               TextField(
                 controller: _searchController,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   prefixIcon: Icon(Icons.search),
                   hintText: 'Search currency code or name',
-                  border: OutlineInputBorder(),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(width: 1, color: AppColors.grey),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(width: 1, color: AppColors.grey),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      width: 1,
+                      color: AppColors.primaryColor,
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
