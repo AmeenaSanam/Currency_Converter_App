@@ -155,3 +155,64 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
     );
   }
 }
+
+class CustomTextFormFieldCurrency extends StatelessWidget {
+  final TextEditingController controller;
+  final String labelText;
+  final String hintText;
+  final dynamic keyboardType;
+  final FormFieldValidator<String>? validator;
+  final Widget prefixIcon;
+
+  const CustomTextFormFieldCurrency({
+    super.key,
+    required this.controller,
+    required this.hintText,
+    required this.keyboardType,
+    this.validator,
+    required this.labelText,
+    required this.prefixIcon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: keyboardType,
+      cursorColor: AppColors.primaryColor,
+      onTapOutside: (event) {
+        FocusScope.of(context).unfocus();
+      },
+      style: const TextStyle(color: AppColors.textBlack, fontSize: 13),
+      decoration: InputDecoration(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+        prefixIcon: prefixIcon,
+
+        border: OutlineInputBorder(
+          borderSide: BorderSide(width: 2.0, color: AppColors.lightGrey),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.lightGrey),
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+        ),
+        focusedBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.primaryColor),
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+        ),
+        errorBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.red),
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+        ),
+        focusedErrorBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.red),
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+        ),
+        labelText: labelText,
+        labelStyle: const TextStyle(color: AppColors.textBlack, fontSize: 13),
+        hintText: hintText,
+        hintStyle: const TextStyle(color: AppColors.lightGrey, fontSize: 13),
+      ),
+      validator: validator,
+    );
+  }
+}
